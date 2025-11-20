@@ -1,0 +1,312 @@
+Tarea 4 curso de Big Data
+Cosnultas realizadas en la base de datos Productos.
+codigo creado para cada consulta con los resultados obtenidos:
+
+
+ consultas de inserción:
+
+db.productos.insertOne({
+  Index: 1,
+  Name: "Compact Printer Air Advanced",
+  Description: "Situation organization these memory much off.",
+  Brand: "Garner, Boyle and Flynn",
+  Category: "Books & Stationery",
+  Price: 265,
+  Currency: "USD",
+  Stock: 774,
+  EAN: NumberLong("2091465262179"),
+  Color: "ForestGreen",
+  Size: "Large",
+  Availability: "pre_order",
+  "Internal ID": 56
+})
+{
+  acknowledged: true,
+  insertedId: ObjectId('691cf3b2d2fb138ef9e2189c')
+}
+
+
+db.productos.insertOne({
+  Index: 002,
+  Name: "Telephone",
+  Description: "el telefono no carga rápido.",
+  Brand: "Garner, Boyle and Flynn",
+  Category: "articulos tecnologicos",
+  Price: 300,
+  Currency: "USD",
+  Stock: 786,
+  EAN: NumberLong("209146874589347"),
+  Color: "Blanco",
+  Size: "Grande",
+  Availability: "pre_order",
+  "Internal ID": 34
+})
+{
+  acknowledged: true,
+  insertedId: ObjectId('691cf4c8d2fb138ef9e2189d')
+}
+
+
+db.productos.insertOne({
+  Index: 003,
+  Name: "Tablet",
+  Description: "la tablet funciona de manera correcta.",
+  Brand: "Garner",
+  Category: "articulos tecnologicos",
+  Price: 350,
+  Currency: "USD",
+  Stock: 800,
+  EAN: NumberLong("209146874589347"),
+  Color: "Rosado",
+  Size: "Mediano",
+  Availability: "pre_order",
+  "Internal ID": 20
+})
+{
+  acknowledged: true,
+  insertedId: ObjectId('691cf674d2fb138ef9e2189e')
+}
+
+ consultas de seleccion:
+1ra consulta de seleccion
+
+db.productos.find()
+ resultados obtenidos de esta consulta
+{
+  _id: ObjectId('691cf3b2d2fb138ef9e2189c'),
+  Index: 1,
+  Name: 'Compact Printer Air Advanced',
+  Description: 'Situation organization these memory much off.',
+  Brand: 'Garner, Boyle and Flynn',
+  Category: 'Books & Stationery',
+  Price: 265,
+  Currency: 'USD',
+  Stock: 774,
+  EAN: 2091465262179,
+  Color: 'ForestGreen',
+  Size: 'Large',
+  Availability: 'pre_order',
+  'Internal ID': 56
+}
+{
+  _id: ObjectId('691cf4c8d2fb138ef9e2189d'),
+  Index: 2,
+  Name: 'Telephone',
+  Description: 'el telefono no carga rápido.',
+  Brand: 'Garner, Boyle and Flynn',
+  Category: 'articulos tecnologicos',
+  Price: 300,
+  Currency: 'USD',
+  Stock: 786,
+  EAN: 209146874589347,
+  Color: 'Blanco',
+  Size: 'Grande',
+  Availability: 'pre_order',
+  'Internal ID': 34
+}
+  
+
+2da consulta 
+db.productos.find({}, { Name: 1, Price: 1, Stock: 1 })
+resultados obtenidos 
+{
+  _id: ObjectId('691cf3b2d2fb138ef9e2189c'),
+  Name: 'Compact Printer Air Advanced',
+  Price: 265,
+  Stock: 774
+}
+{
+  _id: ObjectId('691cf4c8d2fb138ef9e2189d'),
+  Name: 'Telephone',
+  Price: 300,
+  Stock: 786
+}
+{
+  _id: ObjectId('691cf674d2fb138ef9e2189e'),
+  Name: 'Tablet',
+  Price: 350,
+  Stock: 800
+}
+
+
+3ra consulta
+db.productos.find({ Category: "Books & Stationery" })
+resultados de esta consulta
+{
+  _id: ObjectId('691cf3b2d2fb138ef9e2189c'),
+  Index: 1,
+  Name: 'Compact Printer Air Advanced',
+  Description: 'Situation organization these memory much off.',
+  Brand: 'Garner, Boyle and Flynn',
+  Category: 'Books & Stationery',
+  Price: 265,
+  Currency: 'USD',
+  Stock: 774,
+  EAN: 2091465262179,
+  Color: 'ForestGreen',
+  Size: 'Large',
+  Availability: 'pre_order',
+  'Internal ID': 56
+}
+
+
+consultas de actualizacion:
+
+db.productos.updateOne(
+  { Index: 1 },
+  { $set: { Price: 280 } }
+)
+resultado de la consulta
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+
+2da consulta
+db.productos.updateMany(
+  { Category: "Books & Stationery" },
+  { $set: { Availability: "in_stock" } }
+)
+resultado de la consulta
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+
+
+eliminacion de documentos:
+db.productos.deleteOne({ Index: 1 })
+resultado de la consulta
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+
+
+2da  eliminacion
+db.productos.deleteOne({ Index: 2 })
+resultado de la consulta
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+
+consultas con filtros
+db.productos.find({ Price: { $gt: 200 } })
+resultado 
+{
+  _id: ObjectId('691cf674d2fb138ef9e2189e'),
+  Index: 3,
+  Name: 'Tablet',
+  Description: 'la tablet funciona de manera correcta.',
+  Brand: 'Garner',
+  Category: 'articulos tecnologicos',
+  Price: 350,
+  Currency: 'USD',
+  Stock: 800,
+  EAN: 209146874589347,
+  Color: 'Rosado',
+  Size: 'Mediano',
+  Availability: 'pre_order',
+  'Internal ID': 20
+}
+
+
+2da consulta
+db.productos.find({
+  $or: [
+    { Availability: "pre_order" },
+    { Stock: { $lt: 50 } }
+  ]
+resultado
+{
+  _id: ObjectId('691cf674d2fb138ef9e2189e'),
+  Index: 3,
+  Name: 'Tablet',
+  Description: 'la tablet funciona de manera correcta.',
+  Brand: 'Garner',
+  Category: 'articulos tecnologicos',
+  Price: 350,
+  Currency: 'USD',
+  Stock: 800,
+  EAN: 209146874589347,
+  Color: 'Rosado',
+  Size: 'Mediano',
+  Availability: 'pre_order',
+  'Internal ID': 20
+}
+
+
+consultas de agregacion
+
+esta consulta sirve para poder obtener el total de los documentos por una categoria
+db.productos.aggregate([
+  { $group: { _id: "$Category", total: { $sum: 1 } } }
+])
+resultados obtenidos
+{
+  _id: 'articulos tecnologicos',
+  total: 1
+}
+
+
+2da consulta
+esta consulta sirve para obtener la suma total de precios por marca
+db.productos.aggregate([
+  { $group: { _id: "$Brand", total_sales: { $sum: "$Price" } } }
+])
+resultado
+{
+  _id: 'Garner',
+  total_sales: 350
+}
+
+
+3ra consulta
+esta consulta sirve para poder obtener el promedio de todos los precios 
+db.productos.aggregate([
+  { $group: { _id: null, avg_price: { $avg: "$Price" } } }
+])
+resultado
+{
+  _id: null,
+  avg_price: 350
+}
+
+
+4ta consulta
+esta consulta permite obtener el minimo y maximo 
+db.productos.aggregate([
+  {
+    $group: {
+      _id: null,
+      min_price: { $min: "$Price" },
+      max_price: { $max: "$Price" }
+    }
+  }
+])
+resultado 
+{
+  _id: null,
+  min_price: 350,
+  max_price: 350
+}
+
+5ta consulta
+esta consulta nos permitio obtener todo el stock disponible que tenemos
+db.productos.aggregate([
+  { $group: { _id: null, total_stock: { $sum: "$Stock" } } }
+])
+resulatdo
+{
+  _id: null,
+  total_stock: 800
+}
